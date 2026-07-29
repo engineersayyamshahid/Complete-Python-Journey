@@ -1,0 +1,19 @@
+
+pip install SpeechRecognition PyAudio
+
+
+1: Create a virtual environment with Python 3.13 : py -3.13 -m venv venv
+Activate it: .\venv\Scripts\Activate.ps1
+
+
+python -m pip install --upgrade pip
+
+Step 3: Install packages
+pip install SpeechRecognition
+pip install PyAudio
+pip install setuptools
+pip install webbrowser
+pip install pyttsx3
+pip install pocketsphinx
+pip install gTTS
+pip install pygame

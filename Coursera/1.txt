@@ -1,0 +1,609 @@
+Let's explain this code in **very simple words**, line by line.
+
+---
+
+# What does this program do?
+
+This program **tracks login and logout events** and tells us **which users are currently logged into each machine (computer/server).**
+
+For example:
+
+* Jordan logs in ✅
+* Jordan logs out ❌
+* Lane logs in ✅
+
+At the end, the program prints the users who are still logged in.
+
+---
+
+# 1. Function: `get_event_date()`
+
+```python
+def get_event_date(event):
+    return event.date
+```
+
+### What it does
+
+It returns the **date** of an event.
+
+For example,
+
+```python
+event.date = "2020-01-21 12:45:56"
+```
+
+Then
+
+```python
+get_event_date(event)
+```
+
+returns
+
+```python
+"2020-01-21 12:45:56"
+```
+
+This function is used for sorting events.
+
+---
+
+# 2. Function: `current_users()`
+
+```python
+def current_users(events):
+```
+
+This function finds **who is currently logged in**.
+
+---
+
+## Step 1
+
+```python
+events.sort(key=get_event_date)
+```
+
+This sorts all events according to date and time.
+
+Before sorting
+
+```
+22 Jan
+21 Jan
+23 Jan
+```
+
+After sorting
+
+```
+21 Jan
+22 Jan
+23 Jan
+```
+
+This makes sure the events happen in the correct order.
+
+---
+
+## Step 2
+
+```python
+machines = {}
+```
+
+Create an **empty dictionary**.
+
+Initially
+
+```python
+{}
+```
+
+Later it becomes
+
+```python
+{
+    "webserver.local": {"lane"},
+    "myworkstation.local": set()
+}
+```
+
+The dictionary stores:
+
+* **Key** = Machine name
+* **Value** = Set of logged-in users
+
+---
+
+## Step 3
+
+```python
+for event in events:
+```
+
+This loop goes through every event one by one.
+
+Example:
+
+```
+Event 1
+↓
+
+Event 2
+↓
+
+Event 3
+↓
+
+Event 4
+```
+
+---
+
+## Step 4
+
+```python
+if event.machine not in machines:
+    machines[event.machine] = set()
+```
+
+If the machine is not already in the dictionary, create an empty set.
+
+Example
+
+Before
+
+```python
+{}
+```
+
+After first machine
+
+```python
+{
+    "webserver.local": set()
+}
+```
+
+A **set** stores unique users.
+
+---
+
+## Step 5
+
+```python
+if event.type == "login":
+    machines[event.machine].add(event.user)
+```
+
+If the event is **login**, add the user.
+
+Example
+
+Before
+
+```python
+webserver.local = {}
+```
+
+Jordan logs in
+
+After
+
+```python
+webserver.local = {"jordan"}
+```
+
+Then Lane logs in
+
+```python
+webserver.local = {"jordan", "lane"}
+```
+
+---
+
+## Step 6
+
+```python
+elif event.type == "logout":
+    machines[event.machine].discard(event.user)
+```
+
+If the event is **logout**, remove the user.
+
+Example
+
+Before
+
+```python
+{"jordan", "lane"}
+```
+
+Jordan logs out
+
+After
+
+```python
+{"lane"}
+```
+
+### Why use `discard()`?
+
+```python
+discard()
+```
+
+removes the user **only if they exist**.
+
+If they don't exist, nothing happens.
+
+Example
+
+```python
+users = {"Ali"}
+
+users.discard("Ahmed")
+```
+
+Output
+
+```python
+{"Ali"}
+```
+
+No error occurs.
+
+---
+
+## Step 7
+
+```python
+return machines
+```
+
+Return the final dictionary.
+
+Example
+
+```python
+{
+    "webserver.local": {"lane"},
+    "myworkstation.local": set(),
+    "mailserver.local": set()
+}
+```
+
+---
+
+# 3. Function: `generate_report()`
+
+```python
+def generate_report(machines):
+```
+
+This function prints the users who are still logged in.
+
+---
+
+## Loop
+
+```python
+for machine, users in machines.items():
+```
+
+Suppose
+
+```python
+machines = {
+    "webserver.local": {"lane"},
+    "myworkstation.local": set()
+}
+```
+
+First loop
+
+```
+machine = webserver.local
+users = {"lane"}
+```
+
+Second loop
+
+```
+machine = myworkstation.local
+users = set()
+```
+
+---
+
+## Check
+
+```python
+if len(users) > 0:
+```
+
+Only print machines that have users logged in.
+
+Empty machines are ignored.
+
+---
+
+## Convert set to string
+
+```python
+user_list = ", ".join(sorted(users))
+```
+
+Example
+
+```python
+{"lane", "jordan"}
+```
+
+becomes
+
+```
+"jordan, lane"
+```
+
+`sorted()` arranges the names alphabetically.
+
+---
+
+## Print
+
+```python
+print("{}: {}".format(machine, user_list))
+```
+
+Output
+
+```
+webserver.local: lane
+```
+
+---
+
+# 4. Class `Event`
+
+```python
+class Event:
+```
+
+This class creates an **event object**.
+
+Each event stores **4 values**.
+
+```python
+class Event:
+    def __init__(self, event_date, event_type, machine_name, user):
+```
+
+Every event has
+
+| Attribute | Meaning       |
+| --------- | ------------- |
+| `date`    | Date and time |
+| `type`    | login/logout  |
+| `machine` | Computer name |
+| `user`    | User name     |
+
+---
+
+Example
+
+```python
+Event(
+    '2020-01-21 08:20:01',
+    'login',
+    'webserver.local',
+    'jordan'
+)
+```
+
+means
+
+| Date    | 21 Jan          |
+| ------- | --------------- |
+| Type    | login           |
+| Machine | webserver.local |
+| User    | jordan          |
+
+---
+
+# 5. Events List
+
+```python
+events = [
+```
+
+This stores all login/logout events.
+
+Let's follow them.
+
+---
+
+### Event 1
+
+```
+Jordan logs into myworkstation
+```
+
+```
+myworkstation
+↓
+
+Jordan
+```
+
+---
+
+### Event 2
+
+```
+Jordan logs out of webserver
+```
+
+Jordan wasn't logged in there anymore, so `discard()` safely ignores it.
+
+---
+
+### Event 3
+
+```
+Lane logs into webserver
+```
+
+```
+webserver
+↓
+
+Lane
+```
+
+---
+
+### Event 4
+
+```
+Jordan logs out of myworkstation
+```
+
+Now
+
+```
+myworkstation
+
+No users
+```
+
+---
+
+### Event 5
+
+```
+Jordan logs into webserver
+```
+
+Now
+
+```
+webserver
+
+Jordan
+Lane
+```
+
+---
+
+### Event 6
+
+```
+Chris logs out of mailserver
+```
+
+Chris never logged in.
+
+Because we use
+
+```python
+discard()
+```
+
+nothing happens.
+
+No error occurs.
+
+---
+
+# 6. Run the function
+
+```python
+users = current_users(events)
+```
+
+This returns
+
+```python
+{
+    'webserver.local': {'jordan', 'lane'},
+    'myworkstation.local': set(),
+    'mailserver.local': set()
+}
+```
+
+---
+
+# Print dictionary
+
+```python
+print(users)
+```
+
+Output
+
+```
+{
+'webserver.local': {'jordan', 'lane'},
+'myworkstation.local': set(),
+'mailserver.local': set()
+}
+```
+
+---
+
+# Generate report
+
+```python
+generate_report(users)
+```
+
+Output
+
+```
+webserver.local: jordan, lane
+```
+
+Machines with no logged-in users are not printed.
+
+---
+
+# Complete Flow
+
+```text
+Events
+   │
+   ▼
+Sort events by date
+   │
+   ▼
+Read each event one by one
+   │
+   ├── Login  → Add user to machine
+   │
+   └── Logout → Remove user from machine
+   │
+   ▼
+Store current users in dictionary
+   │
+   ▼
+Print only machines that still have logged-in users
+```
+
+### Final Output
+
+```
+Current Users Dictionary:
+{
+'myworkstation.local': set(),
+'webserver.local': {'jordan', 'lane'},
+'mailserver.local': set()
+}
+
+Current Logged-in Users:
+webserver.local: jordan, lane
+```
+
+**In simple terms:** the program reads login and logout records in time order, keeps track of which users are currently logged in on each machine using a dictionary of sets, and then prints only the machines that still have active users.

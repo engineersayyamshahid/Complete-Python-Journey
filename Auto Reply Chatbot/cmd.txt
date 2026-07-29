@@ -1,0 +1,6 @@
+pip install pyautogui
+
+write a pyautogoi script which will first  click on an icon at  1312,1044 and then drag from this  
+    589,169 to 1863,965 to select a text and then copy it to the clipboard then take it to a variable.
+
+    

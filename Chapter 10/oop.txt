@@ -1,0 +1,32 @@
+Python OOP (Object-Oriented Programming) 
+Object-Oriented Programming (OOP) is a way of writing code by creating objects that represent real-world things.
+
+Think of it like this:
+Class = Blueprint (Design)
+Object = Real Item Made from the Blueprint
+Real-Life Example
+
+Imagine a Car Factory.
+
+The factory has a design (Class) for making cars.
+
+From that design, it can create many cars (Objects).
+
+For example:
+
+Design (Class): Car
+Car 1 (Object): Red Honda
+Car 2 (Object): Black Toyota
+Car 3 (Object): White Suzuki
+
+All cars have:
+
+Color
+Brand
+Speed
+
+All cars can:
+
+Start
+Stop
+Drive

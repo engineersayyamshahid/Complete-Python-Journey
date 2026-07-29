@@ -1,0 +1,74 @@
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS G:\Pyhton With Harry\Chapter 13\Chapter 13 PS> py -m virtualenv env1
+created virtual environment CPython3.14.3.final.0-64-x86_64 in 960ms
+  creator CPython3Windows(dest=G:\Pyhton With Harry\Chapter 13\Chapter 13 PS\env1, clear=False, no_vcs_ignore=False, global=False)
+  seeder FromAppData(download=False, pip=bundle, via=copy, app_data_dir=C:\Users\Sayyam\AppData\Local\pypa\virtualenv\Cache)
+    added seed packages: pip==26.1.2
+  activators BashActivator,BatchActivator,FishActivator,NushellActivator,PowerShellActivator,PythonActivator,XonshActivator
+PS G:\Pyhton With Harry\Chapter 13\Chapter 13 PS> py -m virtualenv env2
+created virtual environment CPython3.14.3.final.0-64-x86_64 in 665ms
+  creator CPython3Windows(dest=G:\Pyhton With Harry\Chapter 13\Chapter 13 PS\env2, clear=False, no_vcs_ignore=False, global=False)
+  seeder FromAppData(download=False, pip=bundle, via=copy, app_data_dir=C:\Users\Sayyam\AppData\Local\pypa\virtualenv\Cache)
+    added seed packages: pip==26.1.2
+  activators BashActivator,BatchActivator,FishActivator,NushellActivator,PowerShellActivator,PythonActivator,XonshActivator
+PS G:\Pyhton With Harry\Chapter 13\Chapter 13 PS> .env1\Scripts\activate.psl
+.env1\Scripts\activate.psl : The module '.env1' could not be loaded. For more information, run 'Import-Module .env1'.
+At line:1 char:1
++ .env1\Scripts\activate.psl
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (.env1\Scripts\activate.psl:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CouldNotAutoLoadModule
+
+PS G:\Pyhton With Harry\Chapter 13\Chapter 13 PS> .\env2\Scripts\Activate.ps1
+(env2) PS G:\Pyhton With Harry\Chapter 13\Chapter 13 PS> pip install pandas
+Collecting pandas
+  Downloading pandas-3.0.5-cp314-cp314-win_amd64.whl.metadata (19 kB)
+Collecting numpy>=2.3.3 (from pandas)
+  Downloading numpy-2.5.1-cp314-cp314-win_amd64.whl.metadata (6.6 kB)
+Collecting python-dateutil>=2.8.2 (from pandas)
+  Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting tzdata (from pandas)
+  Downloading tzdata-2026.3-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting six>=1.5 (from python-dateutil>=2.8.2->pandas)
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Downloading pandas-3.0.5-cp314-cp314-win_amd64.whl (10.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.0/10.0 MB 3.4 MB/s  0:00:03
+Downloading numpy-2.5.1-cp314-cp314-win_amd64.whl (12.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.6/12.6 MB 2.9 MB/s  0:00:04
+Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading tzdata-2026.3-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, six, numpy, python-dateutil, pandas
+Successfully installed numpy-2.5.1 pandas-3.0.5 python-dateutil-2.9.0.post0 six-1.17.0 tzdata-2026.3
+(env2) PS G:\Pyhton With Harry\Chapter 13\Chapter 13 PS>  pip install pyjokes
+Collecting pyjokes
+  Using cached pyjokes-0.8.3-py3-none-any.whl.metadata (3.4 kB)
+Using cached pyjokes-0.8.3-py3-none-any.whl (47 kB)
+Installing collected packages: pyjokes
+Successfully installed pyjokes-0.8.3
+(env2) PS G:\Pyhton With Harry\Chapter 13\Chapter 13 PS> pip freeze > requirements.txt
+(env2) PS G:\Pyhton With Harry\Chapter 13\Chapter 13 PS> deactivate
+PS G:\Pyhton With Harry\Chapter 13\Chapter 13 PS> .\env1\Scripts\Activate.ps1
+(env1) PS G:\Pyhton With Harry\Chapter 13\Chapter 13 PS> pip install -r requirments.txt
+ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirments.txt'
+(env1) PS G:\Pyhton With Harry\Chapter 13\Chapter 13 PS> pip install -r requirements.txt
+Collecting numpy==2.5.1 (from -r requirements.txt (line 1))
+  Using cached numpy-2.5.1-cp314-cp314-win_amd64.whl.metadata (6.6 kB)
+Collecting pandas==3.0.5 (from -r requirements.txt (line 2))
+  Using cached pandas-3.0.5-cp314-cp314-win_amd64.whl.metadata (19 kB)
+Collecting pyjokes==0.8.3 (from -r requirements.txt (line 3))
+  Using cached pyjokes-0.8.3-py3-none-any.whl.metadata (3.4 kB)
+Collecting python-dateutil==2.9.0.post0 (from -r requirements.txt (line 4))
+  Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting six==1.17.0 (from -r requirements.txt (line 5))
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting tzdata==2026.3 (from -r requirements.txt (line 6))
+  Using cached tzdata-2026.3-py2.py3-none-any.whl.metadata (1.4 kB)
+Using cached numpy-2.5.1-cp314-cp314-win_amd64.whl (12.6 MB)
+Using cached pandas-3.0.5-cp314-cp314-win_amd64.whl (10.0 MB)
+Using cached pyjokes-0.8.3-py3-none-any.whl (47 kB)
+Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Using cached tzdata-2026.3-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, six, pyjokes, numpy, python-dateutil, pandas

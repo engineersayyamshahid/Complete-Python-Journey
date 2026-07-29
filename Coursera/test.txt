@@ -1,0 +1,21 @@
+Events
+   │
+   ▼
+Sort by date
+   │
+   ▼
+Check each event
+   │
+   ├── Login  → Add user to machine
+   │
+   └── Logout → Remove user from machine
+   │
+   ▼
+Store current users in dictionary
+   │
+   ▼
+Print the final report
+
+Output:
+Server1: Sara
+Server2: Ahmed
